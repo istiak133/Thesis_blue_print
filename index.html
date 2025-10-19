@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Implementation Blueprint</title>
+    
+    <!-- React, ReactDOM, and Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const { Database, Cpu, Zap, Target, FileText, CheckCircle, ArrowRight, AlertCircle } = lucide;
+
+        const Icon = ({ icon: IconComponent, size = 18 }) => {
+            const ref = React.useRef(null);
+            
+            React.useEffect(() => {
+                if (ref.current && IconComponent) {
+                    ref.current.innerHTML = '';
+                    const iconElement = lucide.createElement(IconComponent);
+                    iconElement.setAttribute('width', size);
+                    iconElement.setAttribute('height', size);
+                    ref.current.appendChild(iconElement);
+                }
+            }, [IconComponent, size]);
+            
+            return <span ref={ref} style={{ display: 'inline-flex', alignItems: 'center' }}></span>;
+        };
+
+        const ThesisBlueprint = () => {
+          const [activeTab, setActiveTab] = useState(0);
+
+          const tabs = [
+            { id: 0, name: 'Part 1: Data Collection & Preprocessing', icon: 'Database' },
+            { id: 1, name: 'Part 2: Teacher Model Architecture', icon: 'Cpu' },
+            { id: 2, name: 'Part 3: Student Model & Distillation', icon: 'Zap' },
+            { id: 3, name: 'Part 4: Fine-tuning Student Model', icon: 'Target' },
+            { id: 4, name: 'Part 5: Evaluation & Testing', icon: 'FileText' }
+          ];
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6">
+              <div className="max-w-7xl mx-auto">
+                <div className="text-center mb-6">
+                  <h1 className="text-4xl font-bold text-gray-900 mb-3">
+                    Complete Implementation Blueprint
+                  </h1>
+                  <p className="text-xl text-gray-600 mb-2">
+                    Knowledge Distillation for Sylheti & Chittagonian Medical QA
+                  </p>
+                  <div className="inline-block px-6 py-2 bg-blue-100 rounded-full">
+                    <p className="text-sm text-blue-800 font-semibold">
+                      Step-by-Step Implementation Guide - Follow This Blindly
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex justify-center gap-2 mb-6 flex-wrap">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all text-sm ${
+                        activeTab === tab.id
+                          ? 'bg-blue-600 text-white shadow-lg scale-105'
+                          : 'bg-white text-gray-700 hover:bg-gray-100 shadow'
+                      }`}
+                    >
+                      <Icon icon={tab.icon} size={18} />
+                      <span className="hidden md:inline">{tab.name}</span>
+                      <span className="md:hidden">Part {tab.id + 1}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="bg-white rounded-2xl shadow-2xl p-6">
+                  {activeTab === 0 && <Part1DataPreprocessing />}
+                  {activeTab === 1 && <Part2TeacherModel />}
+                  {activeTab === 2 && <Part3StudentDistillation />}
+                  {activeTab === 3 && <Part4FineTuning />}
+                  {activeTab === 4 && <Part5Evaluation />}
+                </div>
+              </div>
+            </div>
+          );
+        };
+
+        const Part1DataPreprocessing = () => {
+          return (
+            <div className="space-y-6">
+              <div className="border-b-4 border-blue-600 pb-4">
+                <h2 className="text-3xl font-bold text-gray-900 mb-2">
+                  PART 1: Data Collection & Preprocessing (Complete Blueprint)
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Everything about datasets - Collection, Format, Processing, Purpose
+                </p>
+              </div>
+
+              <div className="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-lg">
+                <h3 className="font-bold text-lg text-blue-900 mb-2">📋 Overview</h3>
+                <p className="text-gray-700 text-sm">
+                  You need THREE different datasets for this project. Each serves a specific purpose in the pipeline.
+                  Follow each step exactly as described below.
+                </p>
+              </div>
+
+              <div className="bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-600 rounded-xl p-5">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-green-600 text-white px-4 py-2 rounded-full font-bold">DATASET 1</div>
+                  <h3 className="text-2xl font-bold text-gray-900">High-Resource Medical QA Data</h3>
+                </div>
+
+                <div className="bg-white rounded-lg p-5 mb-4 border-2 border-green-400">
+                  <h4 className="font-bold text-green-900 mb-3 text-lg">📊 Specifications</h4>
+                  <div className="grid md:grid-cols-2 gap-4 text-sm">
+                    <div className="space-y-2">
+                      <div className="flex items-start gap-2">
+                        <span className="font-semibold text-gray-800 min-w-24">Purpose:</span>
+                        <span className="text-gray-700">Train Teacher Model</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="font-semibold text-gray-800 min-w-24">Language:</span>
+                        <span className="text-gray-700">English or Standard Bangla</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="font-semibold text-gray-800 min-w-24">Size Required:</span>
+                        <span className="text-gray-700">Minimum 5,000 QA pairs (Target: 10,000+)</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-start gap-2">
+                        <span className="font-semibold text-gray-800 min-w-24">Type:</span>
+                        <span className="text-gray-700">Labeled (Question + Answer pairs)</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="font-semibold text-gray-800 min-w-24">Domain:</span>
+                        <span className="text-gray-700">Medical/Healthcare</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="font-semibold text-gray-800 min-w-24">Format:</span>
+                        <span className="text-gray-700">JSON/CSV with Q, Context, Answer</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-yellow-50 border border-yellow-400 rounded-lg p-4 mb-4">
+                  <div className="flex items-start gap-3">
+                    <Icon icon="AlertCircle" size={20} />
+                    <div className="text-sm">
+                      <p className="font-semibold text-yellow-900 mb-1">Why This Dataset?</p>
+                      <p className="text-gray-700">Teacher model needs LARGE amounts of high-quality medical data to learn medical knowledge properly. We use English/Bangla because abundant medical QA data exists in these languages.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-lg p-5 mb-4 border-2 border-green-400">
+                  <h4 className="font-bold text-green-900 mb-3 text-lg">📥 Where to Get Dataset 1</h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="p-3 bg-green-50 rounded-lg">
+                      <p className="font-semibold text-green-900 mb-1">Option 1: MedQuAD (Recommended for English)</p>
+                      <p className="text-gray-700 mb-2">Medical Question Answering Dataset from NIH</p>
+                      <code className="text-xs bg-white px-2 py-1 rounded block">
+                        git clone https://github.com/abachaa/MedQuAD.git
+                      </code>
+                      <p className="text-xs text-gray-600 mt-1">Contains: 47,457 medical QA pairs across 12 disease categories</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 bg-gray-50 rounded-lg p-5">
+                <h3 className="font-bold text-lg text-gray-900 mb-3">📋 Summary Checklist - Part 1</h3>
+                <div className="grid md:grid-cols-3 gap-4 text-sm">
+                  <div className="space-y-2">
+                    <p className="font-semibold text-blue-900">Dataset 1 Ready:</p>
+                    <div className="space-y-1 text-xs">
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="rounded" />
+                        <span>5000+ English/Bangla medical QA</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="rounded" />
+                        <span>Cleaned and preprocessed</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="rounded" />
+                        <span>Split into train/val/test</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        };
+
+        const Part2TeacherModel = () => {
+          return (
+            <div className="space-y-6">
+              <div className="border-b-4 border-green-600 pb-4">
+                <h2 className="text-3xl font-bold text-gray-900 mb-2">
+                  PART 2: Teacher Model Architecture & Training
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Understanding mT5, Input Format, and Complete Training Process
+                </p>
+              </div>
+
+              <div className="bg-green-50 border-l-4 border-green-600 p-5 rounded-r-lg">
+                <h3 className="font-bold text-lg text-green-900 mb-2">🎯 Goal</h3>
+                <p className="text-gray-700 text-sm">
+                  Train a large expert teacher model that deeply understands medical question answering. 
+                  This model will later guide the student model through knowledge distillation.
+                </p>
+              </div>
+
+              <div className="bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-600 rounded-xl p-5">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">🧠 Model Selection: mT5-Large</h3>
+                
+                <div className="bg-white rounded-lg p-5 mb-4 border-2 border-blue-400">
+                  <h4 className="font-bold text-blue-900 mb-3 text-lg">Why mT5-Large?</h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-3">
+                      <Icon icon="CheckCircle" size={18} />
+                      <div>
+                        <p className="font-semibold text-gray-800">Multilingual Support</p>
+                        <p className="text-gray-700 text-xs">Pre-trained on 101 languages including Bangla</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        };
+
+        const Part3StudentDistillation = () => {
+          return (
+            <div className="p-4 text-center text-gray-600">
+              <p className="text-lg">Part 3: Student Model & Distillation - Coming in next update...</p>
+              <p className="text-sm mt-2">This will cover student model initialization and distillation process</p>
+            </div>
+          );
+        };
+
+        const Part4FineTuning = () => {
+          return (
+            <div className="p-4 text-center text-gray-600">
+              <p className="text-lg">Part 4: Fine-tuning Student Model - Coming in next update...</p>
+              <p className="text-sm mt-2">This will cover fine-tuning the distilled student on Dataset 3</p>
+            </div>
+          );
+        };
+
+        const Part5Evaluation = () => {
+          return (
+            <div className="p-4 text-center text-gray-600">
+              <p className="text-lg">Part 5: Evaluation & Testing - Coming in next update...</p>
+              <p className="text-sm mt-2">This will cover comprehensive evaluation metrics and testing procedures</p>
+            </div>
+          );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ThesisBlueprint />);
+    </script>
+</body>
+</html>
