@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Implementation Blueprint</title>
+    
+    <!-- React, ReactDOM, and Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+        // Lucide icon wrapper component
+        const Icon = ({ icon, size = 18 }) => {
+            const ref = React.useRef(null);
+            
+            React.useEffect(() => {
+                if (ref.current && icon && lucide[icon]) {
+                    ref.current.innerHTML = '';
+                    const iconElement = lucide.createElement(lucide[icon]);
+                    iconElement.setAttribute('width', size);
+                    iconElement.setAttribute('height', size);
+                    ref.current.appendChild(iconElement);
+                }
+            }, [icon, size]);
+            
+            return <span ref={ref} style={{ display: 'inline-flex', alignItems: 'center' }}></span>;
+        };
+
+        const ThesisBlueprint = () => {
+  const [activeTab, setActiveTab] = useState(0);
+
+  const tabs = [
+    { id: 0, name: 'Part 1: Data Collection & Preprocessing', icon: 'Database' },
+    { id: 1, name: 'Part 2: Teacher Model Architecture', icon: 'Cpu' },
+    { id: 2, name: 'Part 3: Student Model & Distillation', icon: 'Zap' },
+    { id: 3, name: 'Part 4: Fine-tuning Student Model', icon: 'Target' },
+    { id: 4, name: 'Part 5: Evaluation & Testing', icon: 'FileText' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-6">
+          <h1 className="text-4xl font-bold text-gray-900 mb-3">
+            Complete Implementation Blueprint
+          </h1>
+          <p className="text-xl text-gray-600 mb-2">
+            Knowledge Distillation for Sylheti & Chittagonian Medical QA
+          </p>
+          <div className="inline-block px-6 py-2 bg-blue-100 rounded-full">
+            <p className="text-sm text-blue-800 font-semibold">
+              Step-by-Step Implementation Guide - Follow This Blindly
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-center gap-2 mb-6 flex-wrap">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all text-sm ${
+                activeTab === tab.id
+                  ? 'bg-blue-600 text-white shadow-lg scale-105'
+                  : 'bg-white text-gray-700 hover:bg-gray-100 shadow'
+              }`}
+            >
+              <Icon icon={tab.icon} size={18} />
+              <span className="hidden md:inline">{tab.name}</span>
+              <span className="md:hidden">Part {tab.id + 1}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-2xl p-6">
+          {activeTab === 0 && <Part1DataPreprocessing />}
+          {activeTab === 1 && <Part2TeacherModel />}
+          {activeTab === 2 && <Part3StudentDistillation />}
+          {activeTab === 3 && <Part4FineTuning />}
+          {activeTab === 4 && <Part5Evaluation />}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Part1DataPreprocessing = () => {
+  return (
+    <div className="space-y-6">
+      <div className="border-b-4 border-blue-600 pb-4">
+        <h2 className="text-3xl font-bold text-gray-900 mb-2">
+          PART 1: Data Collection & Preprocessing (Complete Blueprint)
+        </h2>
+        <p className="text-lg text-gray-600">
+          Everything about datasets - Collection, Format, Processing, Purpose
+        </p>
+      </div>
+
+      {/* Overview */}
+      <div className="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-lg">
+        <h3 className="font-bold text-lg text-blue-900 mb-2">📋 Overview</h3>
+        <p className="text-gray-700 text-sm">
+          You need THREE different datasets for this project. Each serves a specific purpose in the pipeline.
+          Follow each step exactly as described below.
+        </p>
+      </div>
+
+      {/* Dataset 1 */}
+      <div className="bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-600 rounded-xl p-5">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="bg-green-600 text-white px-4 py-2 rounded-full font-bold">DATASET 1</div>
+          <h3 className="text-2xl font-bold text-gray-900">High-Resource Medical QA Data</h3>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-green-400">
+          <h4 className="font-bold text-green-900 mb-3 text-lg">📊 Specifications</h4>
+          <div className="grid md:grid-cols-2 gap-4 text-sm">
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Purpose:</span>
+                <span className="text-gray-700">Train Teacher Model</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Language:</span>
+                <span className="text-gray-700">English or Standard Bangla</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Size Required:</span>
+                <span className="text-gray-700">Minimum 5,000 QA pairs (Target: 10,000+)</span>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Type:</span>
+                <span className="text-gray-700">Labeled (Question + Answer pairs)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Domain:</span>
+                <span className="text-gray-700">Medical/Healthcare</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Format:</span>
+                <span className="text-gray-700">JSON/CSV with Q, Context, Answer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-yellow-50 border border-yellow-400 rounded-lg p-4 mb-4">
+          <div className="flex items-start gap-3">
+            <Icon icon="AlertCircle" size={20} />
+            <div className="text-sm">
+              <p className="font-semibold text-yellow-900 mb-1">Why This Dataset?</p>
+              <p className="text-gray-700">Teacher model needs LARGE amounts of high-quality medical data to learn medical knowledge properly. We use English/Bangla because abundant medical QA data exists in these languages. The teacher will later transfer this knowledge to dialects.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-green-400">
+          <h4 className="font-bold text-green-900 mb-3 text-lg">📥 Where to Get Dataset 1</h4>
+          <div className="space-y-3 text-sm">
+            <div className="p-3 bg-green-50 rounded-lg">
+              <p className="font-semibold text-green-900 mb-1">Option 1: MedQuAD (Recommended for English)</p>
+              <p className="text-gray-700 mb-2">Medical Question Answering Dataset from NIH</p>
+              <code className="text-xs bg-white px-2 py-1 rounded block">
+                git clone https://github.com/abachaa/MedQuAD.git
+              </code>
+              <p className="text-xs text-gray-600 mt-1">Contains: 47,457 medical QA pairs across 12 disease categories</p>
+            </div>
+            
+            <div className="p-3 bg-green-50 rounded-lg">
+              <p className="font-semibold text-green-900 mb-1">Option 2: Translate English to Bangla</p>
+              <p className="text-gray-700 mb-2">Use machine translation + human verification</p>
+              <code className="text-xs bg-white px-2 py-1 rounded block">
+                pip install googletrans==4.0.0-rc1
+              </code>
+              <p className="text-xs text-gray-600 mt-1">Translate MedQuAD to Standard Bangla, verify 10% manually</p>
+            </div>
+
+            <div className="p-3 bg-green-50 rounded-lg">
+              <p className="font-semibold text-green-900 mb-1">Option 3: Create Bangla Medical QA</p>
+              <p className="text-gray-700">Scrape Bangla health websites + hire annotators</p>
+              <p className="text-xs text-gray-600 mt-1">Sources: Bangla health forums, medical websites, translated medical books</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-green-400">
+          <h4 className="font-bold text-green-900 mb-3 text-lg">📝 Required Data Format</h4>
+          <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-xs overflow-x-auto">
+            <pre>{`{
+  "data": [
+    {
+      "id": "qa_001",
+      "question": "What are the symptoms of diabetes?",
+      "context": "Diabetes is a chronic disease that occurs when the pancreas...",
+      "answer": "Common symptoms include increased thirst, frequent urination, extreme hunger, unexplained weight loss, fatigue, blurred vision, and slow-healing sores.",
+      "answer_start": 145,  // Position where answer starts in context
+      "category": "diabetes"
+    },
+    {
+      "id": "qa_002",
+      "question": "How is diabetes diagnosed?",
+      "context": "Diabetes diagnosis involves several blood tests...",
+      "answer": "Diabetes is diagnosed through fasting blood sugar test, HbA1c test, or oral glucose tolerance test.",
+      "answer_start": 78,
+      "category": "diabetes"
+    }
+    // ... more examples
+  ]
+}`}</pre>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 border-2 border-green-400">
+          <h4 className="font-bold text-green-900 mb-3 text-lg">⚙️ Preprocessing Steps for Dataset 1</h4>
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">1</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Clean Text</p>
+                <code className="text-xs bg-gray-100 px-2 py-1 rounded block mb-2">
+                  Remove HTML tags, special characters, extra whitespace
+                </code>
+                <div className="bg-gray-50 p-2 rounded text-xs">
+                  <p className="text-gray-700">Before: "What&nbsp;&nbsp;are&lt;br&gt;symptoms?"</p>
+                  <p className="text-green-700">After: "What are symptoms?"</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">2</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Normalize Text</p>
+                <code className="text-xs bg-gray-100 px-2 py-1 rounded block mb-2">
+                  Lowercase (optional), remove extra punctuation, standardize spacing
+                </code>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">3</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Filter Quality</p>
+                <ul className="text-xs text-gray-700 space-y-1 mt-1">
+                  <li>• Remove QA pairs where answer length less than 10 characters</li>
+                  <li>• Remove questions without question marks or question words</li>
+                  <li>• Remove duplicates</li>
+                  <li>• Remove non-medical content</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">4</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Split Dataset</p>
+                <div className="grid grid-cols-3 gap-2 mt-2 text-xs">
+                  <div className="bg-blue-50 p-2 rounded text-center">
+                    <p className="font-semibold text-blue-900">Train</p>
+                    <p className="text-gray-700">80%</p>
+                  </div>
+                  <div className="bg-purple-50 p-2 rounded text-center">
+                    <p className="font-semibold text-purple-900">Validation</p>
+                    <p className="text-gray-700">10%</p>
+                  </div>
+                  <div className="bg-green-50 p-2 rounded text-center">
+                    <p className="font-semibold text-green-900">Test</p>
+                    <p className="text-gray-700">10%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">5</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Save Processed Data</p>
+                <code className="text-xs bg-gray-100 px-2 py-1 rounded block">
+                  Save as: dataset1_train.json, dataset1_val.json, dataset1_test.json
+                </code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Dataset 2 */}
+      <div className="bg-gradient-to-r from-orange-50 to-orange-100 border-2 border-orange-600 rounded-xl p-5">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="bg-orange-600 text-white px-4 py-2 rounded-full font-bold">DATASET 2</div>
+          <h3 className="text-2xl font-bold text-gray-900">Unlabeled Dialectal Text</h3>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-orange-400">
+          <h4 className="font-bold text-orange-900 mb-3 text-lg">📊 Specifications</h4>
+          <div className="grid md:grid-cols-2 gap-4 text-sm">
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Purpose:</span>
+                <span className="text-gray-700">General Dialect Learning (Distillation Stage 1)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Language:</span>
+                <span className="text-gray-700">Sylheti AND Chittagonian</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Size Required:</span>
+                <span className="text-gray-700">Minimum 50,000 sentences (Target: 100,000+)</span>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Type:</span>
+                <span className="text-gray-700">UNLABELED (raw text only)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Domain:</span>
+                <span className="text-gray-700">General (ANY topic)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Format:</span>
+                <span className="text-gray-700">Plain text file, one sentence per line</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-yellow-50 border border-yellow-400 rounded-lg p-4 mb-4">
+          <div className="flex items-start gap-3">
+            <Icon icon="AlertCircle" size={20} />
+            <div className="text-sm">
+              <p className="font-semibold text-yellow-900 mb-1">Why Unlabeled Data?</p>
+              <p className="text-gray-700">Student model needs to learn how Sylheti/Chittagonian LANGUAGE works (grammar, vocabulary, structure) before learning medical tasks. Unlabeled data is FREE and abundant. Teacher acts as automatic labeler during distillation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-orange-400">
+          <h4 className="font-bold text-orange-900 mb-3 text-lg">📥 Where to Get Dataset 2</h4>
+          <div className="space-y-3 text-sm">
+            <div className="p-3 bg-orange-50 rounded-lg">
+              <p className="font-semibold text-orange-900 mb-1">Source 1: Social Media (Easiest)</p>
+              <p className="text-gray-700 mb-1">Facebook groups, pages, YouTube comments in dialects</p>
+              <ul className="text-xs text-gray-600 space-y-1 mt-2">
+                <li>• Search Facebook: "Sylheti community", "Chittagong group"</li>
+                <li>• Collect public posts (respect privacy, follow ToS)</li>
+                <li>• Target: 50,000-100,000 sentences</li>
+              </ul>
+            </div>
+            
+            <div className="p-3 bg-orange-50 rounded-lg">
+              <p className="font-semibold text-orange-900 mb-1">Source 2: ONUBAD Dataset</p>
+              <p className="text-gray-700 mb-1">Existing parallel corpus (2,650 sentences per dialect)</p>
+              <code className="text-xs bg-white px-2 py-1 rounded block mt-1">
+                Extract dialectal sentences, ignore translations
+              </code>
+            </div>
+
+            <div className="p-3 bg-orange-50 rounded-lg">
+              <p className="font-semibold text-orange-900 mb-1">Source 3: Regional News/Blogs</p>
+              <p className="text-gray-700">Sylhet View, Chittagong Times, personal blogs</p>
+            </div>
+
+            <div className="p-3 bg-orange-50 rounded-lg">
+              <p className="font-semibold text-orange-900 mb-1">Source 4: Books/Poetry/Songs</p>
+              <p className="text-gray-700">Traditional literature, folk songs (manually digitize)</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-orange-400">
+          <h4 className="font-bold text-orange-900 mb-3 text-lg">📝 Required Data Format</h4>
+          <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-xs overflow-x-auto">
+            <pre>{`# File: sylheti_corpus.txt (one sentence per line)
+আমি বাজারে যাইতাছি।
+তুমি কেমন আছো?
+আজকে আবহাওয়া অনেক ভালো।
+আমার বাড়ি সিলেট থেকে দূরে।
+মানুষডা ঘরে আছে।
+
+# File: chittagonian_corpus.txt
+আমি বাজারত যাইতাছি।
+তুমি কেমন আছ?
+আজকে আবহাওয়া বেশ ভালো।
+আমার বাড়ি চট্টগ্রাম।
+মানুষ ঘরে আছে।
+
+# Each line = one sentence in dialect
+# NO labels, NO question-answer pairs needed
+# Just raw text in the dialect`}</pre>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 border-2 border-orange-400">
+          <h4 className="font-bold text-orange-900 mb-3 text-lg">⚙️ Preprocessing Steps for Dataset 2</h4>
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">1</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Remove Non-Dialectal Content</p>
+                <code className="text-xs bg-gray-100 px-2 py-1 rounded block mb-2">
+                  Filter out English-only, Standard Bangla-only sentences
+                </code>
+                <p className="text-xs text-gray-600">Keep only sentences with dialectal features</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">2</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Clean Social Media Artifacts</p>
+                <ul className="text-xs text-gray-700 space-y-1 mt-1">
+                  <li>• Remove URLs, hashtags, mentions</li>
+                  <li>• Remove emojis (optional)</li>
+                  <li>• Fix encoding issues (Bangla Unicode)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">3</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Length Filtering</p>
+                <code className="text-xs bg-gray-100 px-2 py-1 rounded block mb-2">
+                  Keep sentences with 5-100 words (remove too short/long)
+                </code>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">4</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Deduplicate</p>
+                <code className="text-xs bg-gray-100 px-2 py-1 rounded block mb-2">
+                  Remove exact duplicates and near-duplicates
+                </code>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold text-sm">5</div>
+              <div className="flex-1">
+                <p className="font-semibold text-gray-800 mb-1">Separate by Dialect</p>
+                <p className="text-xs text-gray-700 mt-1">Create two files: sylheti_corpus.txt and chittagonian_corpus.txt</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Dataset 3 */}
+      <div className="bg-gradient-to-r from-purple-50 to-purple-100 border-2 border-purple-600 rounded-xl p-5">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="bg-purple-600 text-white px-4 py-2 rounded-full font-bold">DATASET 3</div>
+          <h3 className="text-2xl font-bold text-gray-900">Labeled Dialectal Medical QA</h3>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-purple-400">
+          <h4 className="font-bold text-purple-900 mb-3 text-lg">📊 Specifications</h4>
+          <div className="grid md:grid-cols-2 gap-4 text-sm">
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Purpose:</span>
+                <span className="text-gray-700">Task-Specific Learning (Distillation Stage 2 + Fine-tuning)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Language:</span>
+                <span className="text-gray-700">Sylheti AND Chittagonian</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Size Required:</span>
+                <span className="text-gray-700">Minimum 500 QA pairs (Target: 1000-2000)</span>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Type:</span>
+                <span className="text-gray-700">LABELED (Question + Answer)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Domain:</span>
+                <span className="text-gray-700">Medical/Healthcare (same as Dataset 1)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="font-semibold text-gray-800 min-w-24">Format:</span>
+                <span className="text-gray-700">JSON with Q, Context, Answer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-yellow-50 border border-yellow-400 rounded-lg p-4 mb-4">
+          <div className="flex items-start gap-3">
+            <Icon icon="AlertCircle" size={20} />
+            <div className="text-sm">
+              <p className="font-semibold text-yellow-900 mb-1">Why Small Size is OK?</p>
+              <p className="text-gray-700">This is the KEY insight of knowledge distillation! Because student already learned (1) dialect from Dataset 2 and (2) medical knowledge from teacher, it needs only SMALL labeled data to combine both. This saves massive annotation costs!</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-purple-400">
+          <h4 className="font-bold text-purple-900 mb-3 text-lg">🏗️ How to Create Dataset 3</h4>
+          <div className="space-y-3 text-sm">
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="font-semibold text-purple-900 mb-2">Method 1: Translation + Verification (Recommended)</p>
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="bg-blue-500 text-white px-2 py-0.5 rounded">Step 1</span>
+                  <span className="text-gray-700">Select 1000 important QA pairs from Dataset 1</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="bg-blue-500 text-white px-2 py-0.5 rounded">Step 2</span>
+                  <span className="text-gray-700">Machine translate English to Standard Bangla</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="bg-blue-500 text-white px-2 py-0.5 rounded">Step 3</span>
+                  <span className="text-gray-700">Hire native speakers to convert Bangla to dialect</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="bg-blue-500 text-white px-2 py-0.5 rounded">Step 4</span>
+                  <span className="text-gray-700">Quality check by 2nd native speaker</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="font-semibold text-purple-900 mb-2">Method 2: Crowdsource from Community</p>
+              <p className="text-gray-700 text-xs">Create Google Form, recruit native speakers, pay per QA pair</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 border-2 border-purple-400">
+          <h4 className="font-bold text-purple-900 mb-3 text-lg">📝 Required Data Format</h4>
+          <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-xs overflow-x-auto">
+            <pre>{`{
+  "data": [
+    {
+      "id": "dialect_qa_001",
+      "language": "sylheti",
+      "question": "ডায়াবেটিসর লক্ষণ কি কি?",
+      "context": "ডায়াবেটিস একডা দীর্ঘমেয়াদী রোগ...",
+      "answer": "বেশি পিয়াস লাগা, ঘনঘন প্রস্রাব অওয়া, অতিরিক্ত ক্ষুধা লাগা",
+      "answer_start": 85
+    },
+    {
+      "id": "dialect_qa_002", 
+      "language": "chittagonian",
+      "question": "জ্বর কমানোর উপায় কি?",
+      "context": "জ্বর হইলে শরীরের তাপমাত্রা বাড়ে...",
+      "answer": "প্যারাসিটামল খান, বেশি পানি পান করেন, বিশ্রাম নেন",
+      "answer_start": 72
+    }
+  ]
+}`}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 bg-gray-50 rounded-lg p-5">
+        <h3 className="font-bold text-lg text-gray-900 mb-3">📋 Summary Checklist - Part 1</h3>
+        <div className="grid md:grid-cols-3 gap-4 text-sm">
+          <div className="space-y-2">
+            <p className="font-semibold text-blue-900">Dataset 1 Ready:</p>
+            <div className="space-y-1 text-xs">
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>5000+ English/Bangla medical QA</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>Cleaned and preprocessed</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>Split into train/val/test</span>
+              </label>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <p className="font-semibold text-orange-900">Dataset 2 Ready:</p>
+            <div className="space-y-1 text-xs">
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>50K+ dialectal sentences</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>Cleaned social media text</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>Separated by dialect</span>
+              </label>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <p className="font-semibold text-purple-900">Dataset 3 Ready:</p>
+            <div className="space-y-1 text-xs">
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>500+ dialectal medical QA</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>Native speaker verified</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded" />
+                <span>Split into train/val/test</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Part2TeacherModel = () => {
+  return (
+    <div className="space-y-6">
+      <div className="border-b-4 border-green-600 pb-4">
+        <h2 className="text-3xl font-bold text-gray-900 mb-2">
+          PART 2: Teacher Model Architecture & Training
+        </h2>
+        <p className="text-lg text-gray-600">
+          Understanding mT5, Input Format, and Complete Training Process
+        </p>
+      </div>
+
+      <div className="bg-green-50 border-l-4 border-green-600 p-5 rounded-r-lg">
+        <h3 className="font-bold text-lg text-green-900 mb-2">🎯 Goal</h3>
+        <p className="text-gray-700 text-sm">
+          Train a large expert teacher model that deeply understands medical question answering. 
+          This model will later guide the student model through knowledge distillation.
+        </p>
+      </div>
+
+      <div className="bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-600 rounded-xl p-5">
+        <h3 className="text-2xl font-bold text-gray-900 mb-4">🧠 Model Selection: mT5-Large</h3>
+        
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-blue-400">
+          <h4 className="font-bold text-blue-900 mb-3 text-lg">Why mT5-Large?</h4>
+          <div className="space-y-3 text-sm">
+            <div className="flex items-start gap-3">
+              <Icon icon="CheckCircle" size={18} />
+              <div>
+                <p className="font-semibold text-gray-800">Multilingual Support</p>
+                <p className="text-gray-700 text-xs">Pre-trained on 101 languages including Bangla, enables cross-lingual transfer</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Icon icon="CheckCircle" size={18} />
+              <div>
+                <p className="font-semibold text-gray-800">Text-to-Text Framework</p>
+                <p className="text-gray-700 text-xs">Perfect for QA tasks - takes question as input, generates answer as output</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Icon icon="CheckCircle" size={18} />
+              <div>
+                <p className="font-semibold text-gray-800">Large Capacity</p>
+                <p className="text-gray-700 text-xs">1.2 billion parameters - can learn complex medical knowledge</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Icon icon="CheckCircle" size={18} />
+              <div>
+                <p className="font-semibold text-gray-800">Well-Documented</p>
+                <p className="text-gray-700 text-xs">Hugging Face support, extensive tutorials, proven for knowledge distillation</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg p-5 mb-4 border-2 border-blue-400">
+          <h4 className="font-bold text-blue-900 mb-3 text-lg">📊 Model Specifications</h4>
+          <div className="grid md:grid-cols-2 gap-4 text-sm">
+            <div className="space-y-2">
+              <div className="flex justify-between p-2 bg-blue-50 rounded">
+                <span className="font-semibold">Parameters:</span>
+                <span>1.2 Billion</span>
+              </div>
+              <div className="flex justify-between p-2 bg-blue-50 rounded">
+                <span className="font-semibold">Layers:</span>
+                <span>24 (Encoder) + 24 (Decoder)</span>
+              </div>
+              <div className="flex justify-between p-2 bg-blue-50 rounded">
+                <span className="font-semibold">Hidden Size:</span>
+                <span>1024</span>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex justify-between p-2 bg-blue-50 rounded">
+                <span className="font-semibold">Attention Heads:</span>
+                <span>16</span>
+              </div>
+              <div className="flex justify-between p-2 bg-blue-50 rounded">
+                <span className="font-semibold">Model Size:</span>
+                <span>~2.4 GB</span>
+              </div>
+              <div className="flex justify-between p-2 bg-blue-50 rounded">
+                <span className="font-semibold">Max Sequence:</span>
+                <span>512 tokens</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-purple-50 to-purple-100 border-2 border-purple-600 rounded-xl p-5">
+        <h3 className="text-2xl font-bold text-gray-900 mb-4">⚙️ Understanding mT5 Architecture</h3>
+        
+        <div className="bg-white rounded-lg p-5 mb-4">
+          <h4 className="font-bold text-purple-900 mb-3">How mT5 Works (Simplified)</h4>
+          <div className="space-y-4 text-sm">
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="font-semibold text-purple-900 mb-2">1. Text-to-Text Format</p>
+              <div className="bg-white p-3 rounded border text-xs">
+                <p className="text-gray-600 mb-1">Input to model:</p>
+                <code className="text-blue-700">"question: What are symptoms of diabetes? context: Diabetes is..."</code>
+                <p className="text-gray-600 mt-2 mb-1">Output from model:</p>
+                <code className="text-green-700">"Increased thirst, frequent urination, extreme hunger"</code>
+              </div>
+            </div>
+
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="font-semibold text-purple-900 mb-2">2. Encoder-Decoder Structure</p>
+              <div className="space-y-2 text-xs">
+                <div className="bg-white p-2 rounded">
+                  <p className="font-semibold text-blue-800">Encoder (24 layers):</p>
+                  <p className="text-gray-700">Reads and understands the question + context</p>
+                </div>
+                <div className="text-center text-lg">↓</div>
+                <div className="bg-white p-2 rounded">
+                  <p className="font-semibold text-green-800">Decoder (24 layers):</p>
+                  <p className="text-gray-700">Generates the answer word by word</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="font-semibold text-purple-900 mb-2">3. Attention Mechanism</p>
+              <p className="text-gray-700 text-xs">Model focuses on relevant parts of question/context when generating each word of answer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-orange-50 to-orange-100 border-2 border-orange-600 rounded-xl p-5">
+        <h3 className="text-2xl font-bold text-gray-900 mb-4">📝 Input Format for mT5</h3>
+        
+        <div className="bg-white rounded-lg p-5 mb-4">
+          <h4 className="font-bold text-orange-900 mb-3">Required Format Transformation</h4>
+          <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-xs overflow-x-auto mb-3">
+            <pre>{`# Original data from Dataset 1:
+{
+  "question": "What are the symptoms of diabetes?",
+  "context": "Diabetes is a chronic disease...",
+  "answer": "Increased thirst, frequent urination..."
+}
+
+# Transform to mT5 format:
+input_text = "question: What are the symptoms of diabetes? context: Diabetes is a chronic disease..."
+target_text = "Increased thirst, frequent urination..."
+
+# Model learns: input_text → target_text`}</pre>
+          </div>
+          <p className="text-xs text-gray-600">The model sees question + context as input and learns to generate the answer</p>
+        </div>
+
+        <div className="bg-white rounded-lg p-5">
+          <h4 className="font-bold text-orange-900 mb-3">Tokenization Process</h4>
+          <div className="space-y-3 text-xs">
+            <div className="p-3 bg-orange-50 rounded">
+              <p className="font-semibold mb-1">Step 1: Text to Tokens</p>
+              <code className="text-xs bg-white px-2 py-1 rounded block">
+                "What are symptoms?" → [363, 33, 8073, 58]
+              </code>
+            </div>
+            <div className="p-3 bg-orange-50 rounded">
+              <p className="font-semibold mb-1">Step 2: Add Special Tokens</p>
+              <code className="text-xs bg-white px-2 py-1 rounded block">
+                Add [PAD], [EOS] tokens for padding and end-of-sequence
+              </code>
+            </div>
+            <div className="p-3 bg-orange-50 rounded">
+              <p className="font-semibold mb-1">Step 3: Create Attention Mask</p>
+              <code className="text-xs bg-white px-2 py-1 rounded block">
+                [1, 1, 1, 1, 0, 0] - 1 for real tokens, 0 for padding
+              </code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-600 rounded-xl p-5">
+        <h3 className="text-2xl font-bold text-gray-900 mb-4">🚀 Complete Training Process</h3>
+        
+        <div className="space-y-4">
+          <div className="bg-white rounded-lg p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
+              <h4 className="font-bold text-gray-900">Install Dependencies</h4>
+            </div>
+            <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs">
+              <pre>{`pip install transformers==4.35.0
+pip install torch==2.1.0
+pip install datasets==2.14.0
+pip install accelerate==0.24.0`}</pre>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
+              <h4 className="font-bold text-gray-900">Load Pre-trained Model</h4>
+            </div>
+            <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs overflow-x-auto">
+              <pre>{`from transformers import MT5ForConditionalGeneration, MT5Tokenizer
+
+# Load pre-trained mT5-Large
+teacher_model = MT5ForConditionalGeneration.from_pretrained(
+    "google/mt5-large"
+)
+
+tokenizer = MT5Tokenizer.from_pretrained(
+    "google/mt5-large"
+)
+
+print(f"Model parameters: {teacher_model.num_parameters():,}")`}</pre>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">3</div>
+              <h4 className="font-bold text-gray-900">Prepare Dataset</h4>
+            </div>
+            <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs overflow-x-auto">
+              <pre>{`import json
+
+# Load Dataset 1
+with open('dataset1_train.json', 'r') as f:
+    train_data = json.load(f)['data']
+
+# Transform to mT5 format
+def preprocess_function(example):
+    # Create input text
+    input_text = f"question: {example['question']} context: {example['context']}"
+    target_text = example['answer']
+    
+    # Tokenize
+    model_inputs = tokenizer(
+        input_text,
+        max_length=512,
+        truncation=True,
+        padding='max_length'
+    )
+    
+    # Tokenize targets
+    labels = tokenizer(
+        target_text,
+        max_length=128,
+        truncation=True,
+        padding='max_length'
+    )
+    
+    model_inputs['labels'] = labels['input_ids']
+    return model_inputs
+
+# Process all data
+processed_train = [preprocess_function(ex) for ex in train_data]`}</pre>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">4</div>
+              <h4 className="font-bold text-gray-900">Configure Training</h4>
+            </div>
+            <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs overflow-x-auto">
+              <pre>{`from transformers import TrainingArguments, Trainer
+
+training_args = TrainingArguments(
+    output_dir="./teacher_medical_qa",
+    
+    # Training hyperparameters
+    num_train_epochs=3,
+    per_device_train_batch_size=4,  # Small for large model
+    per_device_eval_batch_size=4,
+    learning_rate=5e-5,
+    weight_decay=0.01,
+    
+    # Evaluation
+    evaluation_strategy="steps",
+    eval_steps=500,
+    save_steps=500,
+    
+    # Optimization
+    gradient_accumulation_steps=4,  # Effective batch = 16
+    fp16=True,  # Mixed precision training
+    
+    # Logging
+    logging_steps=100,
+    save_total_limit=3,
+    load_best_model_at_end=True,
+    
+    # Hardware
+    # Use GPU if available
+)`}</pre>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">5</div>
+              <h4 className="font-bold text-gray-900">Train Teacher Model</h4>
+            </div>
+            <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs overflow-x-auto">
+              <pre>{`trainer = Trainer(
+    model=teacher_model,
+    args=training_args,
+    train_dataset=processed_train,
+    eval_dataset=processed_val,
+)
+
+# Start training
+print("Starting teacher model training...")
+trainer.train()
+
+# Save final model
+teacher_model.save_pretrained("./teacher_final")
+tokenizer.save_pretrained("./teacher_final")
+
+print("Teacher model training complete!")`}</pre>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">6</div>
+              <h4 className="font-bold text-gray-900">Test Teacher Model</h4>
+            </div>
+            <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs overflow-x-auto">
+              <pre>{`# Load trained teacher
+teacher = MT5ForConditionalGeneration.from_pretrained("./teacher_final")
+tokenizer = MT5Tokenizer.from_pretrained("./teacher_final")
+
+# Test inference
+question = "What are the symptoms of diabetes?"
+context = "Diabetes is a chronic disease..."
+input_text = f"question: {question} context: {context}"
+
+inputs = tokenizer(input_text, return_tensors="pt")
+outputs = teacher.generate(**inputs, max_length=128)
+answer = tokenizer.decode(outputs[0], skip_special_tokens=True)
+
+print(f"Q: {question}")
+print(f"A: {answer}")`}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-lg">
+        <h4 className="font-semibold text-yellow-900 mb-2">⏱️ Expected Training Time</h4>
+        <div className="text-sm text-gray-700 space-y-1">
+          <p>• With 1x V100 GPU (32GB): 1-2 days</p>
+          <p>• With 1x A100 GPU (40GB): 12-18 hours</p>
+          <p>• With 2x V100 GPUs: 12-15 hours</p>
+        </div>
+      </div>
+
+      <div className="mt-6 bg-gray-50 rounded-lg p-5">
+        <h3 className="font-bold text-lg text-gray-900 mb-3">✅ Part 2 Checklist</h3>
+        <div className="space-y-2 text-sm">
+          <label className="flex items-center gap-2">
+            <input type="checkbox" className="rounded" />
+            <span>mT5-Large model downloaded and loaded</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" className="rounded" />
+            <span>Dataset 1 preprocessed in mT5 format</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" className="rounded" />
+            <span>Training completed (3 epochs)</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" className="rounded" />
+            <span>Model saved to ./teacher_final</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" className="rounded" />
+            <span>Test inference working correctly</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Part3StudentDistillation = () => {
+  return (
+    <div className="p-4 text-center text-gray-600">
+      <p className="text-lg">Part 3: Student Model & Distillation - Coming in next update...</p>
+      <p className="text-sm mt-2">This will cover student model initialization, distillation on Dataset 2, and the complete distillation process</p>
+    </div>
+  );
+};
+
+const Part4FineTuning = () => {
+  return (
+    <div className="p-4 text-center text-gray-600">
+      <p className="text-lg">Part 4: Fine-tuning Student Model - Coming in next update...</p>
+      <p className="text-sm mt-2">This will cover fine-tuning the distilled student on Dataset 3</p>
+    </div>
+  );
+};
+
+const Part5Evaluation = () => {
+  return (
+    <div className="p-4 text-center text-gray-600">
+      <p className="text-lg">Part 5: Evaluation & Testing - Coming in next update...</p>
+      <p className="text-sm mt-2">This will cover comprehensive evaluation metrics and testing procedures</p>
+    </div>
+  );
+};
+
+// Render the app
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<ThesisBlueprint />);
+    </script>
+</body>
+</html>
